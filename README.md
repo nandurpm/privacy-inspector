@@ -64,3 +64,9 @@ The tests cover detections, common false positives, excerpt masking, ignore/allo
 ## License
 
 MIT.
+
+## Live Render Demo
+
+A responsive, synthetic/demo report is available at [https://privacy-inspector.onrender.com](https://privacy-inspector.onrender.com). The hosted view is read-only and preserves the repository's documented local-first boundaries.
+
+<!-- render-live-url:https://privacy-inspector.onrender.com -->
