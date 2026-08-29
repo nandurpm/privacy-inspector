@@ -1,3 +1,10 @@
+/*
+ * ============================================================
+ * FILE: scanner.mjs
+ * PURPOSE: Traverses project files within configured limits and returns masked Local Privacy Inspector findings without exposing matched values.
+ * ============================================================
+ */
+
 import { opendir,readFile,stat } from "node:fs/promises";import { basename,relative,resolve,sep } from "node:path";import { findingsForLine } from "./rules.mjs";
 export const DEFAULT_IGNORES=['.git','node_modules','.cache','dist','build','coverage'];const TEXT_EXTENSIONS=new Set(['.env','.txt','.md','.json','.yaml','.yml','.js','.mjs','.cjs','.ts','.tsx','.jsx','.py','.rb','.java','.go','.rs','.php','.sh','.bash','.zsh','.ps1','.toml','.ini','.cfg','.conf','.xml','.html','.css','.sql','.properties']);const MAX_BYTES=2*1024*1024;const safeObject=value=>value&&typeof value==='object'&&!Array.isArray(value);
 export function isBinary(buffer){return buffer.subarray(0,8192).includes(0)}export function extensionFor(name){const dot=name.lastIndexOf('.');return dot>0?name.slice(dot).toLowerCase():name.startsWith('.')?name.toLowerCase():''}function ignored(path,root,ignores){const relativePath=relative(root,path),parts=relativePath.split(sep);return ignores.some(pattern=>parts.includes(pattern)||relativePath.includes(pattern))}function allowed(finding,relativePath,allowlist){return allowlist.includes(finding.ruleId)||allowlist.includes(`${relativePath}:${finding.ruleId}`)}

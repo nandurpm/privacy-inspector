@@ -1,3 +1,10 @@
+/*
+ * ============================================================
+ * FILE: rules.mjs
+ * PURPOSE: Defines Local Privacy Inspector's secret-detection rules, masking behavior, exclusions, and allowlist checks.
+ * ============================================================
+ */
+
 const exampleValue=value=>/^(?:example|sample|placeholder|changeme|your[_-]?|fake[_-]?|test[_-]?)(?:[._-]|$)/i.test(value)||/^(?:process\.env|import\.meta\.env|env\[|\$\{)/i.test(value);
 const result=(rule,line,start,end)=>({ruleId:rule.id,title:rule.title,severity:rule.severity,confidence:rule.confidence,start,end,maskedExcerpt:maskLine(line,start,end)});
 export function maskLine(line,start,end){const contextBefore=line.slice(Math.max(0,start-42),start),contextAfter=line.slice(end,Math.min(line.length,end+42)),masked=`[REDACTED ${Math.max(0,end-start)} chars]`;return `${contextBefore}${masked}${contextAfter}`.replace(/\r|\n/g,' ')}
