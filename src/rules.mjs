@@ -1,6 +1,7 @@
 const exampleValue=value=>/^(?:example|sample|placeholder|changeme|your[_-]?|fake[_-]?|test[_-]?)(?:[._-]|$)/i.test(value)||/^(?:process\.env|import\.meta\.env|env\[|\$\{)/i.test(value);
 const result=(rule,line,start,end)=>({ruleId:rule.id,title:rule.title,severity:rule.severity,confidence:rule.confidence,start,end,maskedExcerpt:maskLine(line,start,end)});
-export function maskLine(line,start,end){const contextBefore=line.slice(Math.max(0,start-42),start),contextAfter=line.slice(end,Math.min(line.length,end+42)),masked=`[REDACTED ${Math.max(0,end-start)} chars]`;return `${contextBefore}${masked}${contextAfter}`.replace(/\r|\n/g,' ')}
+// A finding never includes adjoining raw source text, which may contain a separate secret.
+export function maskLine(_line,start,end){return `[REDACTED ${Math.max(0,end-start)} chars]`;}
 const assignment={id:'secret-assignment',title:'Named secret assignment',severity:'high',confidence:'medium'};
 const privateKey={id:'private-key-marker',title:'Private-key marker',severity:'critical',confidence:'high'};
 const github={id:'github-token',title:'GitHub-style token',severity:'high',confidence:'high'};
