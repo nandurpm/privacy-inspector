@@ -20,7 +20,7 @@ The scanner deliberately ignores common non-secret references such as `process.e
 
 The scan does not follow symbolic links. It ignores `.git`, `node_modules`, `.cache`, `dist`, `build`, and `coverage` by default. It reads text-like file extensions only and skips binary files unless `--include-binary` is explicitly supplied. Files larger than 2 MiB are skipped by default to limit accidental memory use and scanning impact.
 
-Every report includes only file path, line number, rule ID, severity, confidence, and a bounded masked context such as `SERVICE_TOKEN=[REDACTED 28 chars]`. It never writes the secret-shaped value to JSON or HTML output.
+Every report includes only file path, line number, rule ID, severity, confidence, and a redaction marker such as `[REDACTED 28 chars]` without adjoining raw source context. File paths and scan metadata remain sensitive; keep them local. Reports retain only the number of allowlist entries, not the entries themselves. It never writes the secret-shaped value to JSON or HTML output.
 
 ## Local Linux and Windows use
 
@@ -35,7 +35,7 @@ Install **Node.js 22+** and pnpm. The report server binds only to `127.0.0.1`; i
 | Run synthetic demo | `./run-local.sh demo --out reports/demo` | `run-local.cmd demo --out reports\demo` |
 | Serve local report | `./run-local.sh serve reports/scan --port=4083` | `run-local.cmd serve reports\scan --port=4083` |
 
-The demo uses **fake, nonfunctional secret-shaped fixtures only** beneath `reports/synthetic-fixture`. It does not scan personal files. Generated reports are stored locally as `privacy-inspector.html` and `privacy-inspector.json`. There is no hosted site URL for this repository.
+The CLI and hosted demo use bundled fictional redaction metadata only, without any filesystem scan. Automated tests use temporary fake, nonfunctional fixtures only. Generated reports are stored locally as `privacy-inspector.html` and `privacy-inspector.json`. There is no hosted site URL for this repository.
 
 ## Allowlist format
 
@@ -67,7 +67,7 @@ MIT.
 
 ## Live Render Demo
 
-A responsive, synthetic/demo report is available at [https://privacy-inspector.onrender.com](https://privacy-inspector.onrender.com). The hosted view is read-only and preserves the repository's documented local-first boundaries.
+A responsive, synthetic/demo report is available at [https://privacy-inspector.onrender.com](https://privacy-inspector.onrender.com). The hosted view serves only the bundled fictional demonstration (no generated reports or scans), with named GET/HEAD routes. The localhost server offers only the two named regular report files.
 
 <!-- render-live-url:https://privacy-inspector.onrender.com -->
 
